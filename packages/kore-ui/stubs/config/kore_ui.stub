@@ -1,0 +1,22 @@
+{{{
+  exports({ to: app.configPath('kore_ui.ts') })
+}}}
+import app from '@adonisjs/core/services/app'
+import { defineConfig } from '@adonisjs/core/config'
+
+export default defineConfig({
+  /**
+   * Path where `kore-ui:add` will write component files (relative to project root)
+   */
+  componentsPath: app.makePath('resources/ui'),
+
+  /**
+   * Icon set: 'phosphor' (default) or a custom register function
+   */
+  icon: () => import('@iconify-json/ph')
+
+  /**
+   * Strategy for tailwind-variants (e.g. 'base', 'merge')
+   */
+  strategy: 'base',
+})
